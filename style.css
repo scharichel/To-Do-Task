@@ -1,0 +1,193 @@
+/* ============================================================
+   style.css  –  Task List App
+   Purpose : supplementary styles for things Tailwind can't
+             express inline (animations, custom scrollbar,
+             filter-tab active state, modal backdrop).
+   ============================================================ */
+
+/* ── Base / Reset ─────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* ── Smooth font rendering ───────────────────────────────── */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Custom scrollbar (Webkit) ───────────────────────────── */
+::-webkit-scrollbar            { width: 6px; }
+::-webkit-scrollbar-track      { background: transparent; }
+::-webkit-scrollbar-thumb      { background: #bfdbfe; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover{ background: #93c5fd; }
+
+/* ── Filter tab – active state ───────────────────────────── */
+/* Applied via JS: add/remove class  active-filter  on <button> */
+.filter-btn {
+  color: #6b7280; /* gray-500 */
+}
+.filter-btn:hover {
+  color: #2563eb; /* primary-600 */
+  background-color: #eff6ff; /* primary-50 */
+}
+.filter-btn.active-filter {
+  background-color: #2563eb;   /* primary-600 */
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 2px 8px 0 rgba(37, 99, 235, 0.18);
+}
+
+/* ── Task card ───────────────────────────────────────────── */
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;  /* gray-200 */
+  border-radius: 0.875rem;
+  padding: 0.875rem 1rem;
+  box-shadow: 0 4px 24px 0 rgba(37, 99, 235, 0.06);
+  transition: box-shadow 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
+}
+.task-item:hover {
+  box-shadow: 0 6px 28px 0 rgba(37, 99, 235, 0.13);
+  transform: translateY(-1px);
+}
+
+/* Completed task – text dimmed + strikethrough */
+.task-item.is-completed .task-text {
+  text-decoration: line-through;
+  color: #9ca3af; /* gray-400 */
+}
+
+/* ── Custom checkbox ─────────────────────────────────────── */
+.task-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  min-width: 1.25rem;
+  border: 2px solid #d1d5db; /* gray-300 */
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease;
+  position: relative;
+  background: #fff;
+}
+.task-checkbox:hover {
+  border-color: #3b82f6; /* primary-500 */
+}
+.task-checkbox:checked {
+  background-color: #22c55e; /* green-500 */
+  border-color: #22c55e;
+}
+/* Checkmark via pseudo-element */
+.task-checkbox:checked::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 5px;
+  width: 5px;
+  height: 9px;
+  border: 2px solid #fff;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg);
+}
+
+/* ── Task text ───────────────────────────────────────────── */
+.task-text {
+  flex: 1;
+  font-size: 0.875rem;   /* 14px */
+  color: #374151;        /* gray-700 */
+  line-height: 1.5;
+  word-break: break-word;
+  transition: color 0.2s ease;
+}
+
+/* ── Action buttons (edit / delete) ─────────────────────── */
+.task-actions {
+  display: flex;
+  gap: 0.375rem;
+  flex-shrink: 0;
+  /* Hidden by default; shown on hover via sibling selector trick */
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+.task-item:hover .task-actions,
+.task-item:focus-within .task-actions {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.875rem;
+  height: 1.875rem;
+  border-radius: 0.5rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+  background: transparent;
+}
+.btn-icon:active {
+  transform: scale(0.88);
+}
+
+/* Edit button */
+.btn-edit {
+  color: #3b82f6;       /* primary-500 */
+  border-color: #bfdbfe; /* primary-200 */
+}
+.btn-edit:hover {
+  background: #dbeafe;  /* primary-100 */
+  color: #1d4ed8;
+}
+
+/* Delete button */
+.btn-delete {
+  color: #f87171;       /* red-400 */
+  border-color: #fecaca; /* red-200 */
+}
+.btn-delete:hover {
+  background: #fee2e2;  /* red-100 */
+  color: #dc2626;
+}
+
+/* ── Task enter animation ────────────────────────────────── */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.task-enter {
+  animation: slideIn 0.22s ease forwards;
+}
+
+/* ── Modal backdrop ──────────────────────────────────────── */
+.modal-overlay {
+  background-color: rgba(15, 23, 42, 0.45); /* slate-900 / 45% */
+  backdrop-filter: blur(2px);
+}
+/* Modal card pop-in */
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1);    }
+}
+.modal-card {
+  animation: popIn 0.18s ease forwards;
+}
+
+/* ── Utility: .hidden override for flex containers ───────── */
+[hidden], .hidden {
+  display: none !important;
+}
